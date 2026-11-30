@@ -1,0 +1,13 @@
+# yolo26s-seg at 960 px on the dataset with undamaged-car negatives (run add_negatives first).
+# Passed to ultralytics `model.train(**cfg)`.
+model: yolo26s-seg.pt
+data: configs/data.yaml
+imgsz: 960
+epochs: 80 # the 50-epoch runs were still improving at the last epoch
+batch: 8 # Colab T4 16 GB; use --set batch=4 on a 6 GB laptop GPU
+workers: 2 # Colab has few CPU cores; on the laptop --set workers=4
+amp: true
+seed: 42
+deterministic: true
+project: runs
+name: yolo26s_seg_960_e80
